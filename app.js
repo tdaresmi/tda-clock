@@ -82,9 +82,9 @@
     const hour = Number(parts.hour) % 12;
     const minute = Number(parts.minute);
     const second = Number(parts.second);
-    $('#hourHand').setAttribute('transform', `rotate(${(hour + minute / 60 + second / 3600) * 30} 120 120)`);
-    $('#minuteHand').setAttribute('transform', `rotate(${(minute + second / 60) * 6} 120 120)`);
-    $('#secondHand').setAttribute('transform', `rotate(${second * 6} 120 120)`);
+    $('#hourHand').style.transform = `rotate(${(hour + minute / 60 + second / 3600) * 30}deg)`;
+    $('#minuteHand').style.transform = `rotate(${(minute + second / 60) * 6}deg)`;
+    $('#secondHand').style.transform = `rotate(${second * 6}deg)`;
   }
 
   function formatCityTime(date, timeZone) {

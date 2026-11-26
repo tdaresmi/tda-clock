@@ -66,7 +66,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .clock-ticks line { stroke: rgba(230,241,224,.47); stroke-width: 1.5; stroke-linecap: round; }
 .clock-ticks line.hour-tick { stroke: #e8f0e4; stroke-width: 2.4; }
 .clock-ticks text { fill: #c3d1c3; font: 700 9px var(--font); text-anchor: middle; dominant-baseline: middle; }
-.clock-hand { transform-origin: 120px 120px; }
+.clock-hand { transform-box: view-box; transform-origin: center; }
 .clock-hand line { stroke-linecap: round; }
 .hour-hand line { stroke: #f4f8ee; stroke-width: 5; }
 .minute-hand line { stroke: #dbe7d6; stroke-width: 3; }

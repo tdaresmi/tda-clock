@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ef">
+  <meta name="description" content="TDA Clock ile dijital ve analog saati, dünya saatlerini, kronometreyi ve zamanlayıcıyı tek yerde takip et.">
+  <title>TDA Clock — Zaman, sadeleşince</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23142b22'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23c7ff77' stroke-width='3'/%3E%3Cpath d='M32 20v13l9 5' fill='none' stroke='%23c7ff77' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="TDA Clock ana sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.3v5l3.4 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">TDA <b>CLOCK</b></span>
+      </a>
+      <div class="topbar-right">
+        <span class="local-zone"><span class="live-dot" aria-hidden="true"></span><span id="headerZone">Cihazın yerel saati</span></span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Koyu temaya geç" aria-pressed="false">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.4A8.2 8.2 0 0 1 8.6 3.9 8.3 8.3 0 1 0 20.1 15.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">SAATİNİ BUL · ODAĞINI KORU</p>
+          <h1 id="pageTitle">Zaman, <span>sadeleşince.</span></h1>
+          <p class="intro-copy">Şu anı gör. Dünyayla aynı ritimde kal.</p>
+        </div>
+        <div class="today-chip"><span class="today-dot" aria-hidden="true"></span><span id="todayDate">Bugünün tarihi</span></div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="clock-card" aria-labelledby="clockCardTitle">
+          <div class="clock-card-top">
+            <div>
+              <p class="card-kicker">ŞİMDİ</p>
+              <h2 id="clockCardTitle">Yerel saat</h2>
+            </div>
+            <span class="zone-badge" id="zoneBadge">Yerel saat dilimi</span>
+          </div>
+
+          <div class="clock-stage">
+            <div class="digital-clock" aria-live="off" aria-label="Yerel saat">
+              <div class="digital-line">
+                <span id="timeMain" class="time-main">00:00</span>
+                <span id="timeSeconds" class="time-seconds">:00</span>
+                <span id="timePeriod" class="time-period"></span>
+              </div>
+              <p id="dateLine" class="date-line">Tarih yükleniyor…</p>
+            </div>
+
+            <div class="analog-wrap" role="img" aria-label="Yerel saati gösteren analog saat">
+              <svg class="analog-clock" viewBox="0 0 240 240" aria-hidden="true">
+                <circle class="dial-ring" cx="120" cy="120" r="113" />
+                <circle class="dial-face" cx="120" cy="120" r="105" />
+                <g id="clockTicks" class="clock-ticks"></g>
+                <g id="hourHand" class="clock-hand hour-hand"><line x1="120" y1="126" x2="120" y2="70" /></g>
+                <g id="minuteHand" class="clock-hand minute-hand"><line x1="120" y1="128" x2="120" y2="43" /></g>
+                <g id="secondHand" class="clock-hand second-hand"><line x1="120" y1="136" x2="120" y2="35" /></g>
+                <circle class="dial-center" cx="120" cy="120" r="5" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="clock-controls" aria-label="Saat görünümü ayarları">
+            <div class="segmented" role="group" aria-label="Saat biçimi">
+              <button class="segment is-active" id="format24" type="button" aria-pressed="true">24 saat</button>
+              <button class="segment" id="format12" type="button" aria-pressed="false">12 saat</button>
+            </div>
+            <button class="seconds-toggle" id="secondsToggle" type="button" aria-pressed="true">
+              <span class="switch" aria-hidden="true"><span></span></span>
+              Saniyeler
+            </button>
+          </div>
+        </section>
+
+        <section class="world-card" aria-labelledby="worldTitle">
+          <div class="section-heading">
+            <div>
+              <p class="card-kicker">SINIRLARIN ÖTESİNDE</p>
+              <h2 id="worldTitle">Dünya saatleri</h2>
+            </div>
+            <span class="city-count" id="cityCount">0 şehir</span>
+          </div>
+          <div class="city-list" id="cityList" aria-live="polite"></div>
+          <form class="add-city-form" id="addCityForm">
+            <label class="sr-only" for="citySelect">Eklenecek şehri seç</label>
+            <select id="citySelect" aria-label="Şehir seç"></select>
+            <button class="add-city-button" type="submit" aria-label="Seçili şehri ekle"><span aria-hidden="true">+</span> Şehir ekle</button>
+          </form>
+          <p class="world-note">Saatler cihazının tarih ve saat ayarlarına göre güncellenir.</p>
+        </section>
+      </div>
+
+      <section class="tools-section" aria-labelledby="toolsTitle">
+        <div class="tools-heading">
+          <div>
+            <p class="card-kicker">KÜÇÜK BİR ODAK MOLASI</p>
+            <h2 id="toolsTitle">Zaman araçları</h2>
+          </div>
+          <span class="tools-caption">Tam ihtiyacın kadar.</span>
+        </div>
+
+        <div class="tools-card">
+          <div class="tool-tabs" role="tablist" aria-label="Zaman aracı seç">
+            <button class="tool-tab is-active" id="stopwatchTab" type="button" role="tab" aria-selected="true" aria-controls="stopwatchPanel">Kronometre</button>
+            <button class="tool-tab" id="timerTab" type="button" role="tab" aria-selected="false" aria-controls="timerPanel">Zamanlayıcı</button>
+          </div>
+
+          <div class="tool-panel" id="stopwatchPanel" role="tabpanel" aria-labelledby="stopwatchTab">
+            <div class="tool-display-block">
+              <p class="tool-label">GEÇEN SÜRE</p>
+              <div class="tool-time" id="stopwatchTime" aria-live="off">00:00:00<span class="time-fraction">.00</span></div>
+              <p class="tool-hint" id="stopwatchStatus">Hazır olduğunda başlat.</p>
+            </div>
+            <div class="tool-actions">
+              <button class="button button-quiet" id="lapButton" type="button" disabled>Tur kaydet</button>
+              <button class="button button-primary" id="stopwatchStart" type="button">Başlat</button>
+              <button class="button button-quiet" id="stopwatchReset" type="button">Sıfırla</button>
+            </div>
+            <ol class="lap-list" id="lapList" aria-label="Kronometre turları"></ol>
+          </div>
+
+          <div class="tool-panel" id="timerPanel" role="tabpanel" aria-labelledby="timerTab" hidden>
+            <div class="timer-layout">
+              <div class="timer-ring-wrap" aria-hidden="true">
+                <svg class="timer-ring" viewBox="0 0 120 120"><circle class="timer-ring-track" cx="60" cy="60" r="50"/><circle class="timer-ring-progress" id="timerProgress" cx="60" cy="60" r="50"/></svg>
+                <div class="timer-ring-center"><span id="timerRingTime">25:00</span><small>KALAN</small></div>
+              </div>
+              <div class="timer-settings">
+                <p class="tool-label">SÜRE BELİRLE</p>
+                <div class="timer-inputs">
+                  <label><span class="sr-only">Dakika</span><input id="timerMinutes" type="number" min="0" max="999" value="25" inputmode="numeric"><span>dk</span></label>
+                  <span class="timer-colon">:</span>
+                  <label><span class="sr-only">Saniye</span><input id="timerSeconds" type="number" min="0" max="59" value="00" inputmode="numeric"><span>sn</span></label>
+                </div>
+                <div class="presets" aria-label="Hazır süreler">
+                  <button type="button" data-minutes="5">5 dk</button>
+                  <button type="button" data-minutes="15">15 dk</button>
+                  <button type="button" data-minutes="25">25 dk</button>
+                  <button type="button" data-minutes="60">60 dk</button>
+                </div>
+                <p class="tool-hint" id="timerStatus" aria-live="polite">İstersen hazır sürelerden birini seç.</p>
+              </div>
+            </div>
+            <div class="tool-actions timer-actions">
+              <button class="button button-primary" id="timerStart" type="button">Başlat</button>
+              <button class="button button-quiet" id="timerReset" type="button">Sıfırla</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>TDA CLOCK</span><span>Bir bakışta zaman.</span></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
